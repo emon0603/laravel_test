@@ -5,9 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Product extends Model
+class Post extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'price'];
+    // 🔹 Each post belongs to a user
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
